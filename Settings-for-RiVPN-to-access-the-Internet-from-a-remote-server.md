@@ -64,8 +64,66 @@ Set the value of this parameter to ``0`` and press OK to apply the changes
 This completes configuring RiVPN client mode under Windows OS.
 
 
-## Remote Server Configuration
+## Remote server configuration
 
-#### :black_square_button: 1. Configure the ``FeaturesConfig`` block.
+#### :black_square_button: 1. Configure the ``FeaturesConfig'' block
 
-Before configuring it, we have to find out the IPv4 address given by RiVPN on a Windows PC. To do this, go to ``cmd`` and enter there the command ``ipconfig``, look for the RiVPN interface and copy the IPv4 address which starts with ``10.x.x.x```.
+Before configuring it, you need to know the IPv4 address given by RiVPN on a Windows PC. To do this, go to ``cmd`` and enter there the command ``ipconfig``, search for the RiVPN interface and copy the IPv4 address, which starts with ``10.x.x.x`` in my example is 10.145.145.145
+
+
+If you see an IPv4 address that has a 0 at the end, such as 10.145.145.0, 10.145.145.10 you will need to change your public and private key on the PC, this can be done through the yggdrasil IP address miner - https://notabug.org/acetone/SimpleYggGen-CPP
+This is a bug in RiVPN at the time of writing this tutorial, it will be fixed later.
+
+
+
+In this block on the server side you need to insert this piece of configuration:
+```
+FeaturesConfig:
+  {
+    TunnelRouting:
+    {
+      # Enable or disable tunnel routing.
+      Enable: true
+
+      # IPv6 subnets belonging to remote nodes, mapped to the node's public
+      # key, e.g. { "aaaa:bbbb:cccc::/e": "boxpubkey", ... }
+      IPv6RemoteSubnets: {}
+
+      # IPv4 subnets belonging to remote nodes, mapped to the node's public
+      # key, e.g. { "a.b.c.d/e": "boxpubkey", ... }
+      IPv4RemoteSubnets: {
+      "10.145.145.145/32": PublicKey of your Windows PC
+    }
+    }
+  }
+```
+Save the file and stop the service with the command ```service mesh stop``.
+
+#### :black_square_button: 2. Setting up iptables
+
+In order to connect to the internet through a remote server we need to configure NAT. 
+For this purpose we go to the configuration file in the path ``/etc/iptables/rules.v4``.
+
+Before us a chain of rules, in the chain ``*filter``` add a rule: ``-A FORWARD -i RiV-mesh -j ACCEPT`` -i RiV-mesh in my case - the name of the interface, which I previously specified in the config RiVPN in the block
+``# Local network interface name for TUN adapter, or "auto" to select
+  # an interface automatically, or "none" to run without TUN.
+  IfName: RiV-mesh
+````
+It is not crucial to change the name, it is done for my personal convenience, in case ``IfName: auto'', find out the interface name with command ``ifconfig'' or ``ip a''.
+
+After that, go to ``*nat`` chain and add to it the rule ``-A POSTROUTING -o eth0 -j MASQUERADE`` in my case eth0 is the interface to the Internet, you should give your interface name.
+ 
+Save the file and apply the rules with ``iptables-restore /etc/iptables/rules.v4``.
+
+Check if the rules have been applied with the command ``iptables -L -n -v``
+
+<img width="765" alt="1234" src="https://user-images.githubusercontent.com/122159872/222556043-6027a08a-e6d1-479e-b052-2cbaaecc19e1.png">
+
+#### :black_square_button: 3. Switching on the forwarding
+
+Open the config at the path ```/etc/sysctl.conf``, scroll to the bottom and add a line with this content:
+``net.ipv4.ip_forward=1```.
+
+After that, save the file and apply the changes with ```sudo sysctl -p```.
+
+This completes the configuration, start the RiVPN service.
