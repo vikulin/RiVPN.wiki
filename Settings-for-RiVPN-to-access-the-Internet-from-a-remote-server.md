@@ -110,7 +110,7 @@ Before us a chain of rules, in the chain *filter add a rule: ```-A FORWARD -i Ri
   # an interface automatically, or "none" to run without TUN.
   IfName: RiV-mesh
 ```
-It is not crucial to change the name, it is done for my personal convenience, in case ```IfName: auto```, find out the interface name with command ``ifconfig``` or ```ip a```.
+It is not crucial to change the name, it is done for my personal convenience, in case ```IfName: auto```, find out the interface name with command ```ifconfig``` or ```ip a```.
 
 After that, go to ```*nat``` chain and add to it the rule ```-A POSTROUTING -o eth0 -j MASQUERADE``` in my case eth0 is the interface to the Internet, you should give your interface name.
  
