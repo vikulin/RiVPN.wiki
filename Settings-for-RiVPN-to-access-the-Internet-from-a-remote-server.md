@@ -104,25 +104,26 @@ Save the file and stop the service with the command ```service mesh stop``.
 In order to connect to the internet through a remote server we need to configure NAT. 
 For this purpose we go to the configuration file in the path ``/etc/iptables/rules.v4``.
 
-Before us a chain of rules, in the chain ``*filter``` add a rule: ``-A FORWARD -i RiV-mesh -j ACCEPT`` -i RiV-mesh in my case - the name of the interface, which I previously specified in the config RiVPN in the block
-``# Local network interface name for TUN adapter, or "auto" to select
+Before us a chain of rules, in the chain *filter add a rule: ```-A FORWARD -i RiV-mesh -j ACCEPT -i RiV-mesh``` in my case - the name of the interface, which I previously specified in the config RiVPN in the block
+```
+  # Local network interface name for TUN adapter, or "auto" to select
   # an interface automatically, or "none" to run without TUN.
   IfName: RiV-mesh
-````
-It is not crucial to change the name, it is done for my personal convenience, in case ``IfName: auto'', find out the interface name with command ``ifconfig'' or ``ip a''.
+```
+It is not crucial to change the name, it is done for my personal convenience, in case ```IfName: auto```, find out the interface name with command ``ifconfig``` or ```ip a```.
 
-After that, go to ``*nat`` chain and add to it the rule ``-A POSTROUTING -o eth0 -j MASQUERADE`` in my case eth0 is the interface to the Internet, you should give your interface name.
+After that, go to ```*nat``` chain and add to it the rule ```-A POSTROUTING -o eth0 -j MASQUERADE``` in my case eth0 is the interface to the Internet, you should give your interface name.
  
-Save the file and apply the rules with ``iptables-restore /etc/iptables/rules.v4``.
+Save the file and apply the rules with ```iptables-restore /etc/iptables/rules.v4```.
 
-Check if the rules have been applied with the command ``iptables -L -n -v``
+Check if the rules have been applied with the command ```iptables -L -n -v```
 
 <img width="765" alt="1234" src="https://user-images.githubusercontent.com/122159872/222556043-6027a08a-e6d1-479e-b052-2cbaaecc19e1.png">
 
 #### :black_square_button: 3. Switching on the forwarding
 
-Open the config at the path ```/etc/sysctl.conf``, scroll to the bottom and add a line with this content:
-``net.ipv4.ip_forward=1```.
+Open the config at the path ```/etc/sysctl.conf```, scroll to the bottom and add a line with this content:
+```net.ipv4.ip_forward=1```.
 
 After that, save the file and apply the changes with ```sudo sysctl -p```.
 
