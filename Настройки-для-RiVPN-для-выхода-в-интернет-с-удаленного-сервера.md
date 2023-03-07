@@ -128,4 +128,4 @@ FeaturesConfig:
 После этого сохраняем файл и применяем изменения командой ```sudo sysctl -p```
 
 This completes the configuration, start the RiVPN service on the server with the command ```service mesh start```.
-Then start the service on the Windows PC with the task manager ```Mesh``` with the description RiV-mesh Service
+Then start the service on the Windows PC with the task manager ```Mesh``` with the description ```RiV-mesh Service```
