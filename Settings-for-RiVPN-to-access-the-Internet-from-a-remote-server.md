@@ -1,5 +1,4 @@
 # RiVPN-manual
-The manual was created by [Boxard](https://github.com/Boxard): [RiVPN-manual](https://github.com/Boxard/RiVPN-manual)
 
 Settings for RiVPN to access the Internet from a remote server via the RiV-mesh/Yggdrasil network.
 ===========
