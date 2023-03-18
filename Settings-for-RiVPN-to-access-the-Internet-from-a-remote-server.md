@@ -97,7 +97,7 @@ FeaturesConfig:
     }
   }
 ```
-Save the file and stop the service with the command ```service mesh stop``.
+Save the file and stop the service with the command ```service mesh stop```.
 
 #### :black_square_button: 2. Setting up iptables
 
