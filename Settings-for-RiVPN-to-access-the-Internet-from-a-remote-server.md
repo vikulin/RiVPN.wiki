@@ -102,24 +102,13 @@ Save the file and stop the service with the command ```service mesh stop``.
 #### :black_square_button: 2. Setting up iptables
 
 In order to connect to the internet through a remote server we need to configure NAT. 
-For this purpose we go to the configuration file in the path ``/etc/iptables/rules.v4``.
+For this purpose we run following commands:
 
-Before us a chain of rules, in the chain *filter add a rule: ```-A FORWARD -i RiV-mesh -j ACCEPT -i RiV-mesh``` in my case - the name of the interface, which I previously specified in the config RiVPN in the block
 ```
-  # Local network interface name for TUN adapter, or "auto" to select
-  # an interface automatically, or "none" to run without TUN.
-  IfName: RiV-mesh
+$ ufw route allow in on tun0 out on eth0
+$ iptables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
+$ ip6tables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
 ```
-It is not crucial to change the name, it is done for my personal convenience, in case ```IfName: auto```, find out the interface name with command ```ifconfig``` or ```ip a```.
-
-After that, go to ```*nat``` chain and add to it the rule ```-A POSTROUTING -o eth0 -j MASQUERADE``` in my case eth0 is the interface to the Internet, you should give your interface name.
- 
-Save the file and apply the rules with ```iptables-restore /etc/iptables/rules.v4```.
-
-Check if the rules have been applied with the command ```iptables -L -n -v```
-
-<img width="765" alt="1234" src="https://user-images.githubusercontent.com/122159872/222556043-6027a08a-e6d1-479e-b052-2cbaaecc19e1.png">
-
 #### :black_square_button: 3. Switching on the forwarding
 
 Open the config at the path ```/etc/sysctl.conf```, scroll to the bottom and add a line with this content:
