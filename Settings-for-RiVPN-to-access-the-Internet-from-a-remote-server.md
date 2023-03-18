@@ -16,7 +16,7 @@ Open file ``mesh.conf`` with any text editor and copy the public key of our PC t
   # into their AllowedPublicKeys configuration.
   PublicKey: your public key here
 ```
-#### :black_square_button: 2. On the remote server, go to ``/etc/mesh.conf''.
+#### :black_square_button: 2. On the remote server, go to ``/etc/mesh.conf``.
 Open the file and copy the ``PublicKey`` of the server, it is located in the same block as the first step
 
 #### :black_square_button: 3. Back to the Windows PC
@@ -66,7 +66,7 @@ This completes configuring RiVPN client mode under Windows OS.
 
 ## Remote server configuration
 
-#### :black_square_button: 1. Configure the ``FeaturesConfig'' block
+#### :black_square_button: 1. Configure the ``FeaturesConfig`` block
 
 Before configuring it, you need to know the IPv4 address given by RiVPN on a Windows PC. To do this, go to ``cmd`` and enter there the command ``ipconfig``, search for the RiVPN interface and copy the IPv4 address, which starts with ``10.x.x.x`` in my example is 10.145.145.145
 
