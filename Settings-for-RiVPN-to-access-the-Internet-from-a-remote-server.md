@@ -106,8 +106,11 @@ For this purpose we run following commands:
 
 ```
 $ ufw route allow in on tun0 out on eth0
-$ iptables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
-$ ip6tables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
+$ iptables -A FORWARD -o ens3 -i tun0 -s 10.1.44.65/32 -m conntrack --ctstate NEW -j ACCEPT
+$ iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+$ iptables -t nat -F POSTROUTING
+$ iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
+$ netfilter-persistent save
 ```
 #### :black_square_button: 3. Switching on the forwarding
 
@@ -117,3 +120,11 @@ Open the config at the path ```/etc/sysctl.conf```, scroll to the bottom and add
 After that, save the file and apply the changes with ```sudo sysctl -p```.
 
 This completes the configuration, start the RiVPN service.
+
+#### :black_square_button 3. Port forwarding (optional)
+
+```
+$ iptables -I INPUT -p tcp -m tcp --dport 80 -j ACCEPT
+$ iptables -t nat -A PREROUTING -i ens3 -p tcp --dport 80 -j DNAT --to-destination 10.1.44.65
+```
+
