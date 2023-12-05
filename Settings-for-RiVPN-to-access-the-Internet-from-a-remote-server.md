@@ -106,7 +106,7 @@ For this purpose we run following commands:
 
 ```
 $ ufw route allow in on tun0 out on eth0
-$ iptables -A FORWARD -o ens3 -i tun0 -s 10.1.44.65/32 -m conntrack --ctstate NEW -j ACCEPT
+$ iptables -A FORWARD -o ens3 -i tun0 -s 10.145.145.145/32 -m conntrack --ctstate NEW -j ACCEPT
 $ iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 $ iptables -t nat -F POSTROUTING
 $ iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
@@ -125,6 +125,6 @@ This completes the configuration, start the RiVPN service.
 
 ```
 $ iptables -I INPUT -p tcp -m tcp --dport 80 -j ACCEPT
-$ iptables -t nat -A PREROUTING -i ens3 -p tcp --dport 80 -j DNAT --to-destination 10.1.44.65
+$ iptables -t nat -A PREROUTING -i ens3 -p tcp --dport 80 -j DNAT --to-destination 10.145.145.145
 ```
 
