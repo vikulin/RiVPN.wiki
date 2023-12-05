@@ -121,7 +121,7 @@ After that, save the file and apply the changes with ```sudo sysctl -p```.
 
 This completes the configuration, start the RiVPN service.
 
-#### :black_square_button 3. Port forwarding (optional)
+#### :black_square_button: 4. Port forwarding (optional)
 
 ```
 $ iptables -I INPUT -p tcp -m tcp --dport 80 -j ACCEPT
